@@ -7,7 +7,6 @@ const brands = [
   {
     id: "bkt",
     name: "BKT",
-    logo: "https://www.bkt-tires.com/themes/custom/bkt/logo.svg",
     tagline: "Growing Together",
     description: "Balkrishna Industries Limited (BKT) is one of the world's leading off-highway tire manufacturers. Known for their innovative approach and commitment to quality, BKT tyres are designed for extreme performance in rigid sites including mining, construction, and port operations.",
     specialties: [
@@ -22,7 +21,6 @@ const brands = [
   {
     id: "solideal",
     name: "Solideal",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Camso_logo.svg/2560px-Camso_logo.svg.png",
     tagline: "Road Free Company",
     description: "Solideal, part of the Camso group, is a global leader in material handling tyres. They specialize in solid tyres, pneumatic tyres, and tracks for construction and industrial equipment. Their products are engineered for durability and performance in demanding environments.",
     specialties: [
@@ -37,7 +35,6 @@ const brands = [
   {
     id: "aichi",
     name: "Aichi",
-    logo: "https://via.placeholder.com/200x80/0A3D62/FFFFFF?text=AICHI",
     tagline: "Japanese Quality Excellence",
     description: "Aichi Tire Industry Co., Ltd. is a renowned Japanese manufacturer of solid rubber tyres. With decades of experience, Aichi produces high-quality solid tyres known for their exceptional durability and performance in material handling and industrial applications.",
     specialties: [
@@ -52,7 +49,6 @@ const brands = [
   {
     id: "trelleborg",
     name: "Trelleborg",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Trelleborg_AB_logo.svg/2560px-Trelleborg_AB_logo.svg.png",
     tagline: "Engineering Excellence",
     description: "Trelleborg Wheel Systems is a leading global supplier of tyres and complete wheel systems for material handling equipment. Their products combine Swedish engineering excellence with innovative technologies to deliver superior performance and long service life.",
     specialties: [
@@ -97,12 +93,10 @@ const Brands = () => {
                 index % 2 === 1 ? "lg:flex-row-reverse" : ""
               }`}>
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="bg-white p-6 rounded-lg mb-6 inline-block shadow-elegant">
-                    <img
-                      src={brand.logo}
-                      alt={`${brand.name} Logo`}
-                      className="h-16 w-auto object-contain"
-                    />
+                  <div className="bg-card min-w-48 h-28 p-6 rounded-lg mb-6 inline-flex items-center justify-center shadow-elegant">
+                    <span aria-hidden="true" className={`font-extrabold text-primary ${brand.id === "bkt" ? "text-4xl italic" : "text-2xl"}`}>
+                      {brand.name}
+                    </span>
                   </div>
                   <h2 className="text-3xl font-bold mb-2">{brand.name}</h2>
                   <p className="text-secondary font-semibold mb-4">{brand.tagline}</p>

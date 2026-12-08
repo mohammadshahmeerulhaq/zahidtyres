@@ -4,26 +4,22 @@ const brands = [
   {
     name: "BKT",
     description: "Extreme Performance for Rigid Sites",
-    category: "Earthmover, Industrial & Port Tyres",
-    logo: "https://www.bkt-tires.com/themes/custom/bkt/logo.svg"
+    category: "Earthmover, Industrial & Port Tyres"
   },
   {
     name: "Solideal",
     description: "Road Free Company",
-    category: "Construction High Performance Tyres",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Camso_logo.svg/2560px-Camso_logo.svg.png"
+    category: "Construction High Performance Tyres"
   },
   {
     name: "Aichi",
     description: "Japanese Solid Rubber Tyres",
-    category: "Premium Material Handling",
-    logo: "https://via.placeholder.com/200x80/0A3D62/FFFFFF?text=AICHI"
+    category: "Premium Material Handling"
   },
   {
     name: "Trelleborg",
     description: "Material Handling Excellence",
-    category: "Solid & Pneumatic Tyres",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Trelleborg_AB_logo.svg/2560px-Trelleborg_AB_logo.svg.png"
+    category: "Solid & Pneumatic Tyres"
   }
 ];
 
@@ -45,12 +41,10 @@ const BrandLogos = () => {
               to={`/brands#${brand.name.toLowerCase()}`}
               className="bg-card rounded-lg p-6 shadow-elegant hover:shadow-glow transition-smooth group"
             >
-              <div className="h-20 flex items-center justify-center mb-4 bg-white rounded p-4">
-                <img 
-                  src={brand.logo} 
-                  alt={`${brand.name} Logo`}
-                  className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-smooth"
-                />
+              <div className="h-20 flex items-center justify-center mb-4 bg-card rounded p-4">
+                <span aria-hidden="true" className={`font-extrabold text-primary ${brand.name === "BKT" ? "text-4xl italic" : "text-2xl"}`}>
+                  {brand.name}
+                </span>
               </div>
               <h3 className="font-bold text-lg mb-2 text-center group-hover:text-primary transition-smooth">
                 {brand.name}
