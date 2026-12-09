@@ -9,7 +9,7 @@ const applications = [
     icon: Boxes,
     title: "Ports & Terminals",
     description: "Specialized tyres for container handlers, reach stackers, and terminal tractors operating in demanding port environments.",
-    image: "/old-website/BKT Container King.jpg",
+    image: "/product-images/bkt-container-king.jpg",
     challenges: [
       "Heavy loads and continuous operation",
       "Minimal downtime requirements",
@@ -28,7 +28,7 @@ const applications = [
     icon: Mountain,
     title: "Mining & Quarrying",
     description: "Heavy-duty tyres designed to withstand extreme conditions in mining and quarrying operations.",
-    image: "/old-website/BKT ROCK GRIP.jpg",
+    image: "/product-images/bkt-rock-grip.jpg",
     challenges: [
       "Severe cut and puncture hazards",
       "Abrasive and rocky terrain",
@@ -47,7 +47,7 @@ const applications = [
     icon: Construction,
     title: "Construction",
     description: "Reliable tyres for loaders, excavators, and backhoes working on construction sites.",
-    image: "/old-website/BKT SUPER GRADER G2.jpg",
+    image: "/product-images/bkt-super-grader-g2.jpg",
     challenges: [
       "Mixed surface conditions",
       "Variable load requirements",
@@ -66,7 +66,7 @@ const applications = [
     icon: Factory,
     title: "Industrial & Warehousing",
     description: "Material handling tyres for forklifts, pallet trucks, and warehouse equipment.",
-    image: "/old-website/AICHI SOFTONE.jpg",
+    image: "/product-images/aichi-softone.jpg",
     challenges: [
       "Indoor floor protection requirements",
       "High maneuverability needs",

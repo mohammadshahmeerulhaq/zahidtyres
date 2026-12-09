@@ -17,7 +17,7 @@ const brands = [
     ],
     website: "https://www.bkt-tires.com",
     logo: "/BKT LOGO.jpg",
-    image: "/old-website/BKT EM937.jpg"
+    image: "/product-images/bkt-em937.jpg"
   },
   {
     id: "solideal",
@@ -32,7 +32,7 @@ const brands = [
     ],
     website: "https://www.camso.co",
     logo: "/Solideal Logo.jpg",
-    image: "/old-website/SOLIDEAL LME3.jpg"
+    image: "/product-images/solideal-lme3.jpg"
   },
   {
     id: "aichi",
@@ -47,7 +47,7 @@ const brands = [
     ],
     website: "http://www.aichi-tire.co.jp",
     logo: "/Aichi Logo.jpg",
-    image: "/old-website/AICHI SOFTONE.jpg"
+    image: "/product-images/aichi-softone.jpg"
   },
   {
     id: "trelleborg",
@@ -62,7 +62,7 @@ const brands = [
     ],
     website: "https://www.trelleborg.com/wheels",
     logo: "/Trelleborg Logo.jpg",
-    image: "/old-website/Trelleborg TR 900.jpg"
+    image: "/product-images/trelleborg-tr-900.jpg"
   }
 ];
 

@@ -6,25 +6,25 @@ const categories = [
   {
     title: "Earth-Mover Tyres",
     description: "Heavy-duty tyres for mining, quarrying, and construction equipment",
-    image: "/old-website/BKT%20EM937.jpg",
+    image: "/product-images/bkt-em937.jpg",
     link: "/products?category=earthmover"
   },
   {
     title: "Forklift Tyres",
     description: "Solid and pneumatic tyres for material handling equipment",
-    image: "/old-website/SOLIDEAL%20LME3.jpg",
+    image: "/product-images/solideal-lme3.jpg",
     link: "/products?category=forklift"
   },
   {
     title: "Port & Container Tyres",
     description: "Specialized tyres for port equipment and container handlers",
-    image: "/old-website/BKT%20Container%20King.jpg",
+    image: "/product-images/bkt-container-king.jpg",
     link: "/products?category=port"
   },
   {
     title: "Solid Rubber Tyres",
     description: "Puncture-proof solid tyres for industrial applications",
-    image: "/old-website/AICHI%20SOFTONE.jpg",
+    image: "/product-images/aichi-softone.jpg",
     link: "/products?category=solid"
   }
 ];

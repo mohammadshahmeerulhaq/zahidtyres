@@ -44,7 +44,7 @@ const About = () => {
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: "url('/old-website/Zahid4.jpg')",
+              backgroundImage: "url('/product-images/about-equipment.jpg')",
             }}
           >
             <div className="absolute inset-0 gradient-hero" />
