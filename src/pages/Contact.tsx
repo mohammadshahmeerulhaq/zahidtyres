@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { MapPin, Phone, Mail, Clock, Loader2 } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Loader2, UserRound } from "lucide-react";
 
 const Contact = () => {
   const [loading, setLoading] = useState(false);
@@ -28,15 +28,18 @@ const Contact = () => {
       message: formData.get("message"),
     };
 
-    // Simulate API call - TODO: Implement actual email sending
-    setTimeout(() => {
-      setLoading(false);
-      toast({
-        title: "Quote Request Sent!",
-        description: "Thank you for your inquiry. Our team will contact you.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 1500);
+    const subject = encodeURIComponent(`Tyre Quote Request from ${data.companyName || "Website Visitor"}`);
+    const body = encodeURIComponent(
+      `Company: ${data.companyName}\nContact Person: ${data.contactPerson}\nPhone: ${data.phone}\nEmail: ${data.email}\nApplication: ${data.application}\nTyre Model/Size: ${data.tyreModel}\nQuantity: ${data.quantity}\n\nAdditional Details:\n${data.message}`
+    );
+
+    window.location.href = `mailto:info@zahidtyres.com?subject=${subject}&body=${body}`;
+    setLoading(false);
+    toast({
+      title: "Quote request ready",
+      description: "Your email app will open with the quote details.",
+    });
+    (e.target as HTMLFormElement).reset();
   };
 
   return (
@@ -113,12 +116,11 @@ const Contact = () => {
 
                     <div className="flex gap-4">
                       <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <Phone className="h-6 w-6 text-primary" />
+                        <UserRound className="h-6 w-6 text-primary" />
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Contact Person</h3>
-                        <p className="text-muted-foreground">Mr Aamir Iqbal (Partner)</p>
-                        <p className="text-muted-foreground mt-1">Fax: (92-21) 32626995</p>
+                        <p className="text-muted-foreground">Mr Aamir Iqbal</p>
                       </div>
                     </div>
 

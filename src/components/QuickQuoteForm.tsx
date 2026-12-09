@@ -23,15 +23,18 @@ const QuickQuoteForm = () => {
       phone: formData.get("phone"),
     };
 
-    // Simulate API call - will be replaced with actual backend
-    setTimeout(() => {
-      setLoading(false);
-      toast({
-        title: "Quote Request Received!",
-        description: "Our team will contact you with pricing and availability.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 1000);
+    const subject = encodeURIComponent("Quick Tyre Quote Request");
+    const body = encodeURIComponent(
+      `Application: ${data.application}\nTyre Size: ${data.size}\nQuantity: ${data.quantity}\nPhone: ${data.phone}\nEmail: ${data.email}`
+    );
+
+    window.location.href = `mailto:info@zahidtyres.com?subject=${subject}&body=${body}`;
+    setLoading(false);
+    toast({
+      title: "Quote request ready",
+      description: "Your email app will open with the quote details.",
+    });
+    (e.target as HTMLFormElement).reset();
   };
 
   return (
