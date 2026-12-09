@@ -1,41 +1,22 @@
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Download, Package } from "lucide-react";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ArrowLeft, Package } from "lucide-react";
+import { products } from "@/data/products";
 
 const ProductDetail = () => {
   const { id } = useParams();
 
-  // Mock product data - in real app, fetch from API
+  const selected = products.find((item) => item.id === Number(id)) ?? products[0];
   const product = {
-    id: id,
-    name: "BKT Earthmax SR 468",
-    brand: "BKT",
-    category: "Earth-Mover Tyres",
-    size: "23.5-25",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200",
-    description: "The BKT Earthmax SR 468 is a premium radial tyre designed for earth-moving equipment operating in severe conditions. It features an extra-deep tread pattern for maximum traction and extended tyre life.",
-    features: [
-      "Extra-deep tread pattern for extended life",
-      "Superior traction in all conditions",
-      "Enhanced cut and puncture resistance",
-      "Optimized heat dissipation",
-      "Reduced vibration for operator comfort"
-    ],
-    specifications: {
-      "Type": "Radial",
-      "Pattern": "E4",
-      "Ply Rating": "** (2 Star)",
-      "Rim Size": "25",
-      "Overall Diameter": "1680 mm",
-      "Section Width": "597 mm",
-      "Tread Depth": "50 mm",
-      "Load Index": "196",
-      "Speed Rating": "B"
-    },
-    applications: ["Mining", "Quarry", "Construction", "Heavy Earth-Moving"],
-    datasheet: "/downloads/bkt-earthmax-sr468.pdf"
+    id,
+    name: selected.name,
+    brand: selected.brand,
+    category: selected.category,
+    size: selected.size,
+    image: selected.image,
+    description: selected.description,
+    applications: [selected.application, selected.category]
   };
 
   return (
@@ -91,52 +72,11 @@ const ProductDetail = () => {
 
                 <p className="text-lg mb-6">{product.description}</p>
 
-                <div className="mb-8">
-                  <h3 className="font-semibold text-lg mb-3">Key Features</h3>
-                  <ul className="space-y-2">
-                    {product.features.map((feature, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <span className="text-primary mt-1">✓</span>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90">
                     <Link to="/contact">Request Quote</Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg">
-                    <a href={product.datasheet} download>
-                      <Download className="mr-2 h-5 w-5" />
-                      Download Datasheet
-                    </a>
-                  </Button>
                 </div>
-              </div>
-            </div>
-
-            {/* Specifications */}
-            <div className="mt-16">
-              <h2 className="text-2xl font-bold mb-6">Technical Specifications</h2>
-              <div className="bg-card rounded-lg shadow-elegant overflow-hidden">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-1/3">Specification</TableHead>
-                      <TableHead>Value</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {Object.entries(product.specifications).map(([key, value]) => (
-                      <TableRow key={key}>
-                        <TableCell className="font-medium">{key}</TableCell>
-                        <TableCell>{value}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Linkedin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -15,12 +15,7 @@ const Footer = () => {
               ZAHID ALI & CO. - Importers, Exporters & Representative of premium off-road and industrial tyres since 1960.
             </p>
             <div className="flex gap-3">
-              <a href="#" className="hover:text-secondary transition-smooth">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="hover:text-secondary transition-smooth">
-                <Linkedin className="h-5 w-5" />
-              </a>
+              <span className="text-sm text-primary-foreground/70">Karachi, Pakistan</span>
             </div>
           </div>
 
@@ -79,19 +74,21 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-primary-foreground/80">
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 flex-shrink-0 mt-0.5" />
-                <span>Karachi, Pakistan</span>
+                <span>1st Floor, 18, Bahadurshah Market, M.A Jinnah Road, Karachi-Pakistan</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-5 w-5 flex-shrink-0" />
-                <a href="tel:+922134311045" className="hover:text-secondary transition-smooth">
-                  +92 21 34311045
+                <a href="tel:+922132633557" className="hover:text-secondary transition-smooth">
+                  (92-21) 32633557
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-5 w-5 flex-shrink-0" />
-                <a href="mailto:contact.healthmate@gmail.com" className="hover:text-secondary transition-smooth">
-                  contact.healthmate@gmail.com
-                </a>
+                <div>
+                  <a href="mailto:zahidtyres@gmail.com" className="block hover:text-secondary transition-smooth">zahidtyres@gmail.com</a>
+                  <a href="mailto:zahidtyres@outlook.com" className="block hover:text-secondary transition-smooth">zahidtyres@outlook.com</a>
+                  <a href="mailto:info@zahidtyres.com" className="block hover:text-secondary transition-smooth">info@zahidtyres.com</a>
+                </div>
               </li>
             </ul>
           </div>

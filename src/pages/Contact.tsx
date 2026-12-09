@@ -33,7 +33,7 @@ const Contact = () => {
       setLoading(false);
       toast({
         title: "Quote Request Sent!",
-        description: "Thank you for your inquiry. Our team will contact you within 24 hours.",
+        description: "Thank you for your inquiry. Our team will contact you.",
       });
       (e.target as HTMLFormElement).reset();
     }, 1500);
@@ -43,7 +43,7 @@ const Contact = () => {
     <>
       <Helmet>
         <title>Contact Us - Request Quote | Zahid Tyres Pakistan</title>
-        <meta name="description" content="Contact Zahid Ali & Co. for tyre quotes and inquiries. Call +92 21 34311045 or email contact.healthmate@gmail.com. Karachi, Pakistan." />
+        <meta name="description" content="Contact Zahid Ali & Co. for tyre quotes and inquiries. Call (92-21) 32633557 or email zahidtyres@gmail.com. Karachi, Pakistan." />
       </Helmet>
 
       <main>
@@ -73,7 +73,8 @@ const Contact = () => {
                       <div>
                         <h3 className="font-semibold mb-1">Address</h3>
                         <p className="text-muted-foreground">
-                          Karachi, Pakistan
+                          1st Floor, 18, Bahadurshah Market,<br />
+                          M.A Jinnah Road, Karachi-Pakistan
                         </p>
                       </div>
                     </div>
@@ -84,9 +85,11 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Phone</h3>
-                        <a href="tel:+922134311045" className="text-muted-foreground hover:text-primary">
-                          +92 21 34311045
+                        <a href="tel:+922132633557" className="text-muted-foreground hover:text-primary">
+                          (92-21) 32633557
                         </a>
+                        <p className="text-muted-foreground mt-1">Mobile: 0092-321-8209891</p>
+                        <p className="text-muted-foreground">Mobile: 0092-300-8209891</p>
                       </div>
                     </div>
 
@@ -96,9 +99,26 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Email</h3>
-                        <a href="mailto:contact.healthmate@gmail.com" className="text-muted-foreground hover:text-primary break-all">
-                          contact.healthmate@gmail.com
+                        <a href="mailto:zahidtyres@gmail.com" className="text-muted-foreground hover:text-primary break-all">
+                          zahidtyres@gmail.com
                         </a>
+                        <a href="mailto:zahidtyres@outlook.com" className="block text-muted-foreground hover:text-primary break-all">
+                          zahidtyres@outlook.com
+                        </a>
+                        <a href="mailto:info@zahidtyres.com" className="block text-muted-foreground hover:text-primary break-all">
+                          info@zahidtyres.com
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <Phone className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold mb-1">Contact Person</h3>
+                        <p className="text-muted-foreground">Mr Aamir Iqbal (Partner)</p>
+                        <p className="text-muted-foreground mt-1">Fax: (92-21) 32626995</p>
                       </div>
                     </div>
 
@@ -107,9 +127,9 @@ const Contact = () => {
                         <Clock className="h-6 w-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Business Hours</h3>
+                        <h3 className="font-semibold mb-1">Contact</h3>
                         <p className="text-muted-foreground">
-                          Monday - Saturday: 9:00 AM - 6:00 PM
+                          Call or email for stock, supply and technical enquiries.
                         </p>
                       </div>
                     </div>
@@ -133,7 +153,7 @@ const Contact = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-primary mt-0.5">✓</span>
-                      <span>Nationwide delivery</span>
+                      <span>Prompt stock availability and supply</span>
                     </li>
                   </ul>
                 </div>
@@ -211,7 +231,7 @@ const Contact = () => {
                         <Input
                           id="tyreModel"
                           name="tyreModel"
-                          placeholder="e.g., 23.5-25 or BKT Earthmax SR 468"
+                          placeholder="e.g., BKT EM937 or the required tyre size"
                         />
                       </div>
 
@@ -254,7 +274,7 @@ const Contact = () => {
                     </Button>
 
                     <p className="text-sm text-muted-foreground text-center">
-                      We typically respond within 24 hours during business days
+                      Use the form to share your tyre requirements with our team.
                     </p>
                   </form>
                 </div>
@@ -267,7 +287,7 @@ const Contact = () => {
         <section className="border-t">
           <div className="w-full h-[400px] bg-muted">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.68288098104!2d66.59871997812498!3d25.193201900000007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e06651d4bbf%3A0x9cf92f44555a0c23!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1234567890"
+              src="https://www.google.com/maps?q=Zahid+Ali+%26+Co,+18+Bahadurshah+Market,+M.A+Jinnah+Road,+Karachi,+Pakistan&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

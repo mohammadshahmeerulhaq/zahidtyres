@@ -18,8 +18,8 @@ const features = [
   },
   {
     icon: Truck,
-    title: "Nationwide Delivery",
-    description: "Efficient logistics and timely delivery across Pakistan"
+    title: "Stock & Timely Supply",
+    description: "Popular tyre sizes kept in stock for prompt delivery"
   },
   {
     icon: Users,

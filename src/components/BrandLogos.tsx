@@ -3,21 +3,25 @@ import { Link } from "react-router-dom";
 const brands = [
   {
     name: "BKT",
+    logo: "/BKT LOGO.jpg",
     description: "Extreme Performance for Rigid Sites",
     category: "Earthmover, Industrial & Port Tyres"
   },
   {
     name: "Solideal",
+    logo: "/Solideal Logo.jpg",
     description: "Road Free Company",
     category: "Construction High Performance Tyres"
   },
   {
     name: "Aichi",
+    logo: "/Aichi Logo.jpg",
     description: "Japanese Solid Rubber Tyres",
     category: "Premium Material Handling"
   },
   {
     name: "Trelleborg",
+    logo: "/Trelleborg Logo.jpg",
     description: "Material Handling Excellence",
     category: "Solid & Pneumatic Tyres"
   }
@@ -42,9 +46,11 @@ const BrandLogos = () => {
               className="bg-card rounded-lg p-6 shadow-elegant hover:shadow-glow transition-smooth group"
             >
               <div className="h-20 flex items-center justify-center mb-4 bg-card rounded p-4">
-                <span aria-hidden="true" className={`font-extrabold text-primary ${brand.name === "BKT" ? "text-4xl italic" : "text-2xl"}`}>
-                  {brand.name}
-                </span>
+                <img
+                  src={brand.logo}
+                  alt={`${brand.name} logo`}
+                  className="max-h-full max-w-full object-contain"
+                />
               </div>
               <h3 className="font-bold text-lg mb-2 text-center group-hover:text-primary transition-smooth">
                 {brand.name}

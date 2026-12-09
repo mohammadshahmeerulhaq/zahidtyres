@@ -16,7 +16,8 @@ const brands = [
       "Agricultural tyres"
     ],
     website: "https://www.bkt-tires.com",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200"
+    logo: "/BKT LOGO.jpg",
+    image: "/old-website/BKT EM937.jpg"
   },
   {
     id: "solideal",
@@ -30,7 +31,8 @@ const brands = [
       "Press-on solid tyres"
     ],
     website: "https://www.camso.co",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200"
+    logo: "/Solideal Logo.jpg",
+    image: "/old-website/SOLIDEAL LME3.jpg"
   },
   {
     id: "aichi",
@@ -44,7 +46,8 @@ const brands = [
       "Material handling equipment tyres"
     ],
     website: "http://www.aichi-tire.co.jp",
-    image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?q=80&w=1200"
+    logo: "/Aichi Logo.jpg",
+    image: "/old-website/AICHI SOFTONE.jpg"
   },
   {
     id: "trelleborg",
@@ -58,7 +61,8 @@ const brands = [
       "Advanced wheel systems"
     ],
     website: "https://www.trelleborg.com/wheels",
-    image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1200"
+    logo: "/Trelleborg Logo.jpg",
+    image: "/old-website/Trelleborg TR 900.jpg"
   }
 ];
 
@@ -94,9 +98,11 @@ const Brands = () => {
               }`}>
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   <div className="bg-card min-w-48 h-28 p-6 rounded-lg mb-6 inline-flex items-center justify-center shadow-elegant">
-                    <span aria-hidden="true" className={`font-extrabold text-primary ${brand.id === "bkt" ? "text-4xl italic" : "text-2xl"}`}>
-                      {brand.name}
-                    </span>
+                    <img
+                      src={brand.logo}
+                      alt={`${brand.name} logo`}
+                      className="max-h-full max-w-full object-contain"
+                    />
                   </div>
                   <h2 className="text-3xl font-bold mb-2">{brand.name}</h2>
                   <p className="text-secondary font-semibold mb-4">{brand.tagline}</p>

@@ -28,7 +28,7 @@ const QuickQuoteForm = () => {
       setLoading(false);
       toast({
         title: "Quote Request Received!",
-        description: "Our team will contact you within 24 hours with pricing and availability.",
+        description: "Our team will contact you with pricing and availability.",
       });
       (e.target as HTMLFormElement).reset();
     }, 1000);
@@ -41,7 +41,7 @@ const QuickQuoteForm = () => {
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Quick Quote Request</h2>
             <p className="text-primary-foreground/80">
-              Get a fast quote for your tyre requirements. Our experts will respond within 24 hours.
+              Get a fast quote for your tyre requirements.
             </p>
           </div>
 

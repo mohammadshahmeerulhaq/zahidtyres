@@ -1,35 +1,35 @@
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
-import { Download, FileText, Book, Shield } from "lucide-react";
+import { FileText, Book, Shield } from "lucide-react";
 
 const resources = [
   {
-    category: "Product Datasheets",
+    category: "Product Information",
     icon: FileText,
     items: [
-      { name: "BKT Earthmax Series Catalog", size: "2.4 MB", file: "/downloads/bkt-earthmax-catalog.pdf" },
-      { name: "Solideal Material Handling Guide", size: "1.8 MB", file: "/downloads/solideal-guide.pdf" },
-      { name: "Trelleborg Industrial Tyres", size: "3.1 MB", file: "/downloads/trelleborg-industrial.pdf" },
-      { name: "Aichi Solid Rubber Specifications", size: "1.2 MB", file: "/downloads/aichi-specs.pdf" }
+      { name: "BKT Earthmover and Port Tyres", detail: "Container, grader, rock grip and earthmover ranges" },
+      { name: "Solideal Construction Tyres", detail: "LME3, RM E3, SL G2, SM C1 and TM R4 ranges" },
+      { name: "Trelleborg Material Handling Tyres", detail: "Elite XP, Pit Stop Line, T900, TR 900 and T-800" },
+      { name: "Aichi Solid Rubber Tyres", detail: "ME 310, snow, Softone, color tire and Cary Ace" }
     ]
   },
   {
-    category: "Technical Guides",
+    category: "Technical Support",
     icon: Book,
     items: [
-      { name: "Tyre Selection Guide", size: "850 KB", file: "/downloads/selection-guide.pdf" },
-      { name: "Maintenance Best Practices", size: "640 KB", file: "/downloads/maintenance-guide.pdf" },
-      { name: "Load Index Reference Chart", size: "420 KB", file: "/downloads/load-index.pdf" },
-      { name: "Tyre Pressure Guidelines", size: "380 KB", file: "/downloads/pressure-guide.pdf" }
+      { name: "Tyre Selection", detail: "Recommendations based on equipment and working conditions" },
+      { name: "Stock Availability", detail: "Popular earthmover, MPT and solid rubber sizes held in stock" },
+      { name: "Principal Technical Support", detail: "Manufacturer-backed technical guidance for difficult applications" },
+      { name: "Customer Supply Support", detail: "Assistance for government, semi-government and industrial supply jobs" }
     ]
   },
   {
-    category: "Warranty Information",
+    category: "Company Services",
     icon: Shield,
     items: [
-      { name: "Standard Warranty Terms", size: "320 KB", file: "/downloads/warranty-terms.pdf" },
-      { name: "Warranty Claim Form", size: "180 KB", file: "/downloads/warranty-form.pdf" },
-      { name: "Product Registration Guide", size: "240 KB", file: "/downloads/registration-guide.pdf" }
+      { name: "Import and Supply", detail: "Off-the-road, industrial truck and solid rubber tyre supply" },
+      { name: "Local Delivery", detail: "Stocked tyres supplied promptly to valuable customers" },
+      { name: "Application Consultation", detail: "Matching tyre types to environment and operating conditions" }
     ]
   }
 ];
@@ -38,15 +38,15 @@ const Resources = () => {
   return (
     <>
       <Helmet>
-        <title>Downloads & Resources - Technical Guides & Datasheets | Zahid Tyres</title>
-        <meta name="description" content="Download product datasheets, technical guides, warranty information, and maintenance manuals for industrial tyres." />
+        <title>Resources & Support | Zahid Tyres</title>
+        <meta name="description" content="Product information, stock availability and technical support from Zahid Ali & Co." />
       </Helmet>
 
       <main>
         {/* Hero */}
         <section className="bg-primary text-primary-foreground py-16">
           <div className="section-container">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Resources & Downloads</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Resources & Support</h1>
             <p className="text-lg text-primary-foreground/80 max-w-2xl">
               Access technical documentation, product specifications, and helpful guides
             </p>
@@ -76,20 +76,9 @@ const Resources = () => {
                         >
                           <div className="flex items-start justify-between mb-3">
                             <FileText className="h-8 w-8 text-primary group-hover:text-secondary transition-smooth" />
-                            <span className="text-xs text-muted-foreground">{item.size}</span>
                           </div>
                           <h3 className="font-semibold mb-4">{item.name}</h3>
-                          <Button
-                            asChild
-                            variant="outline"
-                            size="sm"
-                            className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-smooth"
-                          >
-                            <a href={item.file} download>
-                              <Download className="mr-2 h-4 w-4" />
-                              Download PDF
-                            </a>
-                          </Button>
+                          <p className="text-sm text-muted-foreground">{item.detail}</p>
                         </div>
                       ))}
                     </div>
@@ -110,14 +99,14 @@ const Resources = () => {
                 <div className="bg-card rounded-lg p-6">
                   <h3 className="font-semibold text-lg mb-2">How do I choose the right tyre for my equipment?</h3>
                   <p className="text-muted-foreground">
-                    Download our Tyre Selection Guide or contact our technical experts for personalized recommendations based on your application, load requirements, and operating conditions.
+                    Contact our team for recommendations based on your equipment, tyre size, load requirements and operating conditions.
                   </p>
                 </div>
 
                 <div className="bg-card rounded-lg p-6">
                   <h3 className="font-semibold text-lg mb-2">What warranty do your tyres come with?</h3>
                   <p className="text-muted-foreground">
-                    All our tyres come with manufacturer warranties. Download the Standard Warranty Terms document above for complete details, or contact us for specific warranty information.
+                    Warranty terms vary by manufacturer and product. Contact us with the tyre model and application so we can confirm the applicable terms.
                   </p>
                 </div>
 
@@ -151,7 +140,7 @@ const Resources = () => {
                 <a href="/contact">Contact Us</a>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="tel:+922134311045">Call: +92 21 34311045</a>
+                <a href="tel:+922132633557">Call: (92-21) 32633557</a>
               </Button>
             </div>
           </div>

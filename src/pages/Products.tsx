@@ -1,73 +1,11 @@
 import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
-
-const products = [
-  {
-    id: 1,
-    name: "BKT Earthmax SR 468",
-    brand: "BKT",
-    category: "earthmover",
-    application: "Mining & Quarry",
-    size: "23.5-25",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=600",
-    description: "Heavy-duty radial tyre for earth-moving equipment"
-  },
-  {
-    id: 2,
-    name: "Solideal Hauler",
-    brand: "Solideal",
-    category: "forklift",
-    application: "Material Handling",
-    size: "28x9-15",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600",
-    description: "Premium solid tyre for forklifts"
-  },
-  {
-    id: 3,
-    name: "Trelleborg Elite XP",
-    brand: "Trelleborg",
-    category: "port",
-    application: "Port Equipment",
-    size: "18.00-25",
-    image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=600",
-    description: "High-performance tyre for container handlers"
-  },
-  {
-    id: 4,
-    name: "Aichi Solid SR-01",
-    brand: "Aichi",
-    category: "solid",
-    application: "Industrial",
-    size: "250-15",
-    image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?q=80&w=600",
-    description: "Japanese solid rubber tyre"
-  },
-  {
-    id: 5,
-    name: "BKT EM 936",
-    brand: "BKT",
-    category: "construction",
-    application: "Construction",
-    size: "17.5-25",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=600",
-    description: "Durable construction equipment tyre"
-  },
-  {
-    id: 6,
-    name: "Solideal Magnum",
-    brand: "Solideal",
-    category: "forklift",
-    application: "Warehouse",
-    size: "7.00-12",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600",
-    description: "Solid pneumatic shape tyre"
-  }
-];
+import { products } from "@/data/products";
 
 const Products = () => {
   const [searchParams] = useSearchParams();
@@ -184,38 +122,99 @@ const Products = () => {
               <div className="text-center py-12">
                 <p className="text-muted-foreground text-lg">No products found matching your criteria.</p>
               </div>
+            ) : selectedBrand === "all" && selectedCategory === "all" && !searchTerm ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {["BKT", "Solideal", "Aichi", "Trelleborg"].map((brandName) => {
+                  const brandProducts = filteredProducts.filter((product) => product.brand === brandName);
+                  if (brandProducts.length === 0) return null;
+
+                  return (
+                    <div key={brandName} className="min-w-0">
+                      <div className="border-b-2 border-primary pb-3 mb-4">
+                        <h2 className="text-xl font-bold text-primary">{brandName}</h2>
+                      </div>
+                      <div className="space-y-4">
+                        {brandProducts.map((product) => (
+                          <div
+                            key={product.id}
+                            className="block bg-card rounded-lg overflow-hidden shadow-elegant hover:shadow-glow transition-smooth group"
+                          >
+                            <div className="h-32 bg-white flex items-center justify-center p-2 overflow-hidden">
+                              <img
+                                src={product.image}
+                                alt={product.name}
+                                className="max-h-full max-w-full object-contain group-hover:scale-105 transition-smooth"
+                              />
+                            </div>
+                            <div className="p-4">
+                              <h3 className="font-bold text-sm mb-2 group-hover:text-primary transition-smooth">
+                                {product.name}
+                              </h3>
+                              <span className="text-xs bg-muted px-2 py-1 rounded">{product.application}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : selectedBrand === "all" ? (
+              <div className="space-y-10">
+                {["BKT", "Solideal", "Aichi", "Trelleborg"].map((brandName) => {
+                  const brandProducts = filteredProducts.filter((product) => product.brand === brandName);
+                  if (brandProducts.length === 0) return null;
+
+                  return (
+                    <section key={brandName}>
+                      <div className="border-b-2 border-primary pb-3 mb-5">
+                        <h2 className="text-2xl font-bold text-primary">{brandName}</h2>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {brandProducts.map((product) => (
+                          <div
+                            key={product.id}
+                            className="bg-card rounded-lg overflow-hidden shadow-elegant hover:shadow-glow transition-smooth group"
+                          >
+                            <div className="h-40 bg-white flex items-center justify-center p-3">
+                              <img
+                                src={product.image}
+                                alt={product.name}
+                                className="max-h-full max-w-full object-contain group-hover:scale-105 transition-smooth"
+                              />
+                            </div>
+                            <div className="p-4">
+                              <h3 className="font-bold text-sm mb-2 group-hover:text-primary transition-smooth">
+                                {product.name}
+                              </h3>
+                              <span className="text-xs bg-muted px-2 py-1 rounded">{product.application}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filteredProducts.map((product) => (
-                  <Link
+                  <div
                     key={product.id}
-                    to={`/products/${product.id}`}
                     className="bg-card rounded-lg overflow-hidden shadow-elegant hover:shadow-glow transition-smooth group"
                   >
-                    <div className="aspect-[4/3] overflow-hidden">
+                    <div className="h-40 bg-white flex items-center justify-center p-3">
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-smooth"
+                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition-smooth"
                       />
                     </div>
-                    <div className="p-6">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-semibold text-primary">{product.brand}</span>
-                        <span className="text-xs text-muted-foreground">{product.size}</span>
-                      </div>
-                      <h3 className="font-bold text-lg mb-2 group-hover:text-primary transition-smooth">
-                        {product.name}
-                      </h3>
-                      <p className="text-sm text-muted-foreground mb-3">{product.description}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs bg-muted px-2 py-1 rounded">{product.application}</span>
-                        <Button variant="link" size="sm" className="p-0 h-auto">
-                          View Details →
-                        </Button>
-                      </div>
+                    <div className="p-4">
+                      <h3 className="font-bold text-sm mb-2 group-hover:text-primary transition-smooth">{product.name}</h3>
+                      <span className="text-xs bg-muted px-2 py-1 rounded">{product.application}</span>
                     </div>
-                  </Link>
+                  </div>
                 ))}
               </div>
             )}

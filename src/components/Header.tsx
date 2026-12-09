@@ -26,13 +26,13 @@ const Header = () => {
       <div className="hidden md:block bg-primary text-primary-foreground">
         <div className="section-container">
           <div className="flex items-center justify-end gap-6 py-2 text-sm">
-            <a href="tel:+922134311045" className="flex items-center gap-2 hover:text-secondary transition-smooth">
+            <a href="tel:+922132633557" className="flex items-center gap-2 hover:text-secondary transition-smooth">
               <Phone className="h-4 w-4" />
-              <span>+92 21 34311045</span>
+              <span>(92-21) 32633557</span>
             </a>
-            <a href="mailto:contact.healthmate@gmail.com" className="flex items-center gap-2 hover:text-secondary transition-smooth">
+            <a href="mailto:zahidtyres@gmail.com" className="flex items-center gap-2 hover:text-secondary transition-smooth">
               <Mail className="h-4 w-4" />
-              <span>contact.healthmate@gmail.com</span>
+              <span>zahidtyres@gmail.com</span>
             </a>
           </div>
         </div>

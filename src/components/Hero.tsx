@@ -9,7 +9,7 @@ const Hero = () => {
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=2070')",
+          backgroundImage: "url('/old-website/Zahid1.jpg')",
         }}
       >
         <div className="absolute inset-0 gradient-hero" />

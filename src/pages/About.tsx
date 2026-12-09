@@ -4,11 +4,8 @@ import { Award, Clock, Globe, Shield, Target, Users } from "lucide-react";
 const About = () => {
   const timeline = [
     { year: "1960", event: "Company founded by Zahid Ali" },
-    { year: "1975", event: "Became authorized distributor of international brands" },
-    { year: "1990", event: "Expanded operations nationwide" },
-    { year: "2000", event: "Introduced solid rubber tyres portfolio" },
-    { year: "2010", event: "Partnered with BKT and Trelleborg" },
-    { year: "2020", event: "Celebrating 60 years of excellence" }
+    { year: "1965", event: "Started the earthmover tyre business" },
+    { year: "Present", event: "Specialist importer for off-the-road and solid rubber tyres in Pakistan" }
   ];
 
   const values = [
@@ -47,7 +44,7 @@ const About = () => {
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: "url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2070')",
+              backgroundImage: "url('/old-website/Zahid4.jpg')",
             }}
           >
             <div className="absolute inset-0 gradient-hero" />
@@ -166,8 +163,18 @@ const About = () => {
               We are proud to be the authorized distributor of world-leading tyre brands in Pakistan
             </p>
             <div className="flex flex-wrap justify-center items-center gap-12">
-              {["BKT", "Solideal", "Trelleborg", "Aichi"].map((brand) => (
-                <div key={brand} className="text-2xl font-bold text-primary">{brand}</div>
+              {[
+                { name: "BKT", logo: "/BKT LOGO.jpg" },
+                { name: "Solideal", logo: "/Solideal Logo.jpg" },
+                { name: "Trelleborg", logo: "/Trelleborg Logo.jpg" },
+                { name: "Aichi", logo: "/Aichi Logo.jpg" },
+              ].map((brand) => (
+                <img
+                  key={brand.name}
+                  src={brand.logo}
+                  alt={`${brand.name} logo`}
+                  className="h-16 w-36 object-contain"
+                />
               ))}
             </div>
           </div>
